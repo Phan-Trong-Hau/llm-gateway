@@ -1,0 +1,3 @@
+# ADR-010: cổng thống kê
+Đăng ký trước (`eval/prereg.json`, có sha256, khoá trước khi mở tập khoá): metric độ chính xác theo check tự động, δ = 0,03, α một phía 0,05 (CI 90% hai phía), bootstrap theo cụm = họ tác vụ, 2.000 lần, tiết kiệm tối thiểu 30%, guardrail mỗi họ không giảm quá 0,10. Mở tập khoá tối đa 1 lần; mỗi lần mở ghi `eval/data/locked_access.jsonl` (hiện: 1 lần).
+**Giới hạn đã ghi trước khi mở:** chỉ 4 cụm trong tập khoá → CI gần như vô nghĩa (kết quả: chênh 0,0, CI [0,0; 0,0]). Endpoint `evaluate` chỉ dùng tập valid. Trên valid, router logistic so với “luôn mạnh”: không thua kém nhưng tiết kiệm 25% < 30% → **cổng chặn**. A/A mô phỏng: tỉ lệ dương tính giả 5,05% ở α = 5%; nhìn 10 lần rồi dừng: 19,9%.

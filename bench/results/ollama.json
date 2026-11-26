@@ -1,0 +1,43 @@
+{
+ "model": "qwen3:4b-instruct-2507-q4_K_M",
+ "text": {
+  "prompt_tokens": 19,
+  "completion_tokens": 11,
+  "total_tokens": 30,
+  "answer": {
+   "role": "assistant",
+   "content": "Thủ đô của Việt Nam là Hà Nội."
+  },
+  "s": 0.67
+ },
+ "stream": {
+  "chunks": 4,
+  "done": true
+ },
+ "tool": {
+  "finish": "tool_calls",
+  "calls": [
+   {
+    "id": "call_0",
+    "type": "function",
+    "function": {
+     "name": "get_weather",
+     "arguments": "{\"city\": \"Hà Nội\"}"
+    }
+   }
+  ]
+ },
+ "schema": {
+  "age": 20,
+  "name": "Lan"
+ },
+ "tool_choice_required": [
+  400,
+  "no_eligible_model"
+ ],
+ "ledger": {
+  "avail": 999999495,
+  "held": 0,
+  "spend": 505
+ }
+}

@@ -1,0 +1,185 @@
+{
+ "model": "qwen3:4b-instruct-2507-q4_K_M",
+ "n": 84,
+ "bad_json": 0,
+ "seconds_p50": 0.7045804669978679,
+ "seconds_p95": 1.1100119990005624,
+ "llm": {
+  "EMAIL": {
+   "recall": null,
+   "precision": null
+  },
+  "PHONE": {
+   "recall": null,
+   "precision": null
+  },
+  "CCCD": {
+   "recall": null,
+   "precision": null
+  },
+  "CARD": {
+   "recall": null,
+   "precision": null
+  },
+  "TAX": {
+   "recall": null,
+   "precision": null
+  },
+  "BANK": {
+   "recall": null,
+   "precision": null
+  },
+  "PASSPORT": {
+   "recall": null,
+   "precision": null
+  },
+  "PLATE": {
+   "recall": null,
+   "precision": null
+  },
+  "NAME": {
+   "recall": {
+    "value": 0.9091,
+    "n": 33,
+    "ci95": [
+     0.7407,
+     1.0
+    ]
+   },
+   "precision": {
+    "value": 0.6596,
+    "n": 47,
+    "ci95": [
+     0.3878,
+     0.9184
+    ]
+   }
+  },
+  "ADDRESS": {
+   "recall": {
+    "value": 1.0,
+    "n": 9,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "precision": {
+    "value": 0.8182,
+    "n": 11,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "ALL": {
+   "recall": {
+    "value": 0.9286,
+    "n": 42,
+    "ci95": [
+     0.8333,
+     1.0
+    ]
+   },
+   "precision": {
+    "value": 0.6897,
+    "n": 58,
+    "ci95": [
+     0.4444,
+     0.8966
+    ]
+   }
+  },
+  "char_leak_rate": 0.02596
+ },
+ "perceptron_same_items": {
+  "EMAIL": {
+   "recall": null,
+   "precision": null
+  },
+  "PHONE": {
+   "recall": null,
+   "precision": null
+  },
+  "CCCD": {
+   "recall": null,
+   "precision": null
+  },
+  "CARD": {
+   "recall": null,
+   "precision": null
+  },
+  "TAX": {
+   "recall": null,
+   "precision": null
+  },
+  "BANK": {
+   "recall": null,
+   "precision": null
+  },
+  "PASSPORT": {
+   "recall": null,
+   "precision": null
+  },
+  "PLATE": {
+   "recall": null,
+   "precision": null
+  },
+  "NAME": {
+   "recall": {
+    "value": 0.8485,
+    "n": 33,
+    "ci95": [
+     0.7179,
+     1.0
+    ]
+   },
+   "precision": {
+    "value": 0.7955,
+    "n": 44,
+    "ci95": [
+     0.55,
+     1.0
+    ]
+   }
+  },
+  "ADDRESS": {
+   "recall": {
+    "value": 0.7778,
+    "n": 9,
+    "ci95": [
+     0.3333,
+     1.0
+    ]
+   },
+   "precision": {
+    "value": 0.5,
+    "n": 16,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "ALL": {
+   "recall": {
+    "value": 0.8333,
+    "n": 42,
+    "ci95": [
+     0.697,
+     1.0
+    ]
+   },
+   "precision": {
+    "value": 0.7167,
+    "n": 60,
+    "ci95": [
+     0.5167,
+     0.8868
+    ]
+   }
+  },
+  "char_leak_rate": 0.09699
+ }
+}

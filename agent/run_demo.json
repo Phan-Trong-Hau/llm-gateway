@@ -1,0 +1,19 @@
+{
+ "accepted": true,
+ "facts": {
+  "a": {
+   "attempts": 20,
+   "failed": 20,
+   "cost_micros": 1010,
+   "fail_pct": 100.0
+  },
+  "b": {
+   "attempts": 30,
+   "failed": 0,
+   "cost_micros": 3100,
+   "fail_pct": 0.0
+  }
+ },
+ "summary": "a thử 20 lần, thất bại 20 lần, tỷ lệ thất bại 100.0%; b thử 30 lần, thất bại 0 lần, tỷ lệ thất bại 0.0%",
+ "draft_version": null
+}

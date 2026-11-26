@@ -1,0 +1,14 @@
+name: llm-gateway
+services:
+  redis:
+    image: redis:7.4-alpine
+    command: redis-server --save "" --appendonly no --maxmemory 64mb --maxmemory-policy noeviction
+    ports: ["127.0.0.1:9279:6379"]
+    mem_limit: 128m
+    cpus: 1
+  jaeger:
+    image: jaegertracing/jaeger:2.23.0
+    profiles: [trace]
+    ports: ["127.0.0.1:9268:16686", "127.0.0.1:9218:4318"]
+    mem_limit: 256m
+    cpus: 1

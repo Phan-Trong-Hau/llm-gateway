@@ -1,0 +1,2 @@
+# ADR-012: inference
+vLLM, GPU thuê (tuần 42) và tối ưu quantization/speculative (tuần 43): **NOT RUN** — không được thuê cloud/GPU; GTX 1650 4 GB không chạy được vLLM với model hữu ích. Làm được tại chỗ: dự đoán KV cache qwen3-4b (36 lớp, 8 KV head, dim 128, ctx 4096, fp16) = 576 MiB; Ollama báo 3.104 MiB tổng so với tệp 2.382 MiB → chênh 722 MiB (KV + bộ đệm tính toán). TTFT/TPOT đo riêng: prefill 124–169 token/s, TPOT 26–35 ms (một phần offload sang CPU: VRAM 2.573/3.104 MiB). Batching và định tuyến theo tải: chỉ mô phỏng (`labs/`).

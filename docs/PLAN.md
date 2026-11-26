@@ -1,7 +1,7 @@
 # AIP-01 LLM Gateway: kế hoạch 12 tháng
 
 Giả định: 1 người, 12–15 giờ/tuần, 52 tuần (khoảng 620–780 giờ). Chỉ là kế hoạch, chưa có code.
-Xem thêm: [ARCHITECTURE.md](ARCHITECTURE.md), [bản 4 tuần](PLAN-4-tuan.md).
+Xem thêm: [SPEC.md](SPEC.md), từng buổi [Q1](weeks/Q1.md) [Q2](weeks/Q2.md) [Q3](weeks/Q3.md) [Q4](weeks/Q4.md), [ARCHITECTURE.md](ARCHITECTURE.md), [bản 4 tuần](PLAN-4-tuan.md).
 
 ## 1. Đích đến
 

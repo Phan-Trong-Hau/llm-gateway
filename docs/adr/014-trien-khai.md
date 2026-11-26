@@ -1,0 +1,2 @@
+# ADR-014: triển khai
+Một máy, compose cho Redis (và Jaeger khi cần), gateway là tiến trình Python, nhiều worker hoặc nhiều replica cùng máy dùng chung tệp SQLite. Cloud, IaC thật, multi-host: **NOT RUN** (không được dùng cloud). Diễn tập tại chỗ: 2 replica, SIGTERM một replica khi có tải, drain 0,37 s, khởi động lại 0,77 s, 0 request lỗi (chỉ 10 request trong lần chạy); backup SQLite online 4 ms (0,13 MB), khôi phục và đối soát lệch 0. Quy mô nhỏ: chưa chứng minh “dựng lại ≤ 1 giờ” với dữ liệu thật.

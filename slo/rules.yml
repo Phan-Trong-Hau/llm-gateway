@@ -1,0 +1,74 @@
+# Generated shape: availability SLO 99.9%, TTFT SLO 99% under 2.5 s, 30 days.
+# Bad = 500, 502, 503, 504. 4xx and 499 (client left) are not the service's fault.
+groups:
+- name: sli
+  rules:
+  - record: sli:errors:ratio_5m
+    expr: >-
+      (sum(rate(gateway_requests_total{status=~"500|502|503|504"}[5m])) or vector(0))
+      / (sum(rate(gateway_requests_total{status!="499"}[5m])) > 0)
+  - record: sli:errors:ratio_30m
+    expr: >-
+      (sum(rate(gateway_requests_total{status=~"500|502|503|504"}[30m])) or vector(0))
+      / (sum(rate(gateway_requests_total{status!="499"}[30m])) > 0)
+  - record: sli:errors:ratio_1h
+    expr: >-
+      (sum(rate(gateway_requests_total{status=~"500|502|503|504"}[1h])) or vector(0))
+      / (sum(rate(gateway_requests_total{status!="499"}[1h])) > 0)
+  - record: sli:errors:ratio_6h
+    expr: >-
+      (sum(rate(gateway_requests_total{status=~"500|502|503|504"}[6h])) or vector(0))
+      / (sum(rate(gateway_requests_total{status!="499"}[6h])) > 0)
+  - record: sli:errors:ratio_3d
+    expr: >-
+      (sum(rate(gateway_requests_total{status=~"500|502|503|504"}[3d])) or vector(0))
+      / (sum(rate(gateway_requests_total{status!="499"}[3d])) > 0)
+  - record: sli:slow_ttft:ratio_5m
+    expr: >-
+      1 - sum(rate(gateway_ttft_seconds_bucket{le="2.5"}[5m]))
+      / (sum(rate(gateway_ttft_seconds_count[5m])) > 0)
+  - record: sli:slow_ttft:ratio_30m
+    expr: >-
+      1 - sum(rate(gateway_ttft_seconds_bucket{le="2.5"}[30m]))
+      / (sum(rate(gateway_ttft_seconds_count[30m])) > 0)
+  - record: sli:slow_ttft:ratio_1h
+    expr: >-
+      1 - sum(rate(gateway_ttft_seconds_bucket{le="2.5"}[1h]))
+      / (sum(rate(gateway_ttft_seconds_count[1h])) > 0)
+  - record: sli:slow_ttft:ratio_6h
+    expr: >-
+      1 - sum(rate(gateway_ttft_seconds_bucket{le="2.5"}[6h]))
+      / (sum(rate(gateway_ttft_seconds_count[6h])) > 0)
+  - record: sli:requests:1h
+    expr: sum(increase(gateway_requests_total{status!="499"}[1h]))
+- name: alerts
+  rules:
+  - alert: ErrorBudgetFastBurn
+    expr: >-
+      sli:errors:ratio_1h > 14.4 * 0.001 and sli:errors:ratio_5m > 14.4 * 0.001
+      and on() (sli:requests:1h > 100)
+    labels: {severity: page}
+    annotations: {runbook: docs/RUNBOOK.md#loi-5xx}
+  - alert: ErrorBudgetSlowBurn
+    expr: >-
+      sli:errors:ratio_6h > 6 * 0.001 and sli:errors:ratio_30m > 6 * 0.001
+      and on() (sli:requests:1h > 100)
+    labels: {severity: page}
+    annotations: {runbook: docs/RUNBOOK.md#loi-5xx}
+  - alert: ErrorBudgetTicket
+    expr: >-
+      sli:errors:ratio_3d > 0.001 and sli:errors:ratio_6h > 0.001
+      and on() (sli:requests:1h > 100)
+    labels: {severity: ticket}
+    annotations: {runbook: docs/RUNBOOK.md#loi-5xx}
+  - alert: TTFTFastBurn
+    expr: >-
+      sli:slow_ttft:ratio_1h > 14.4 * 0.01 and sli:slow_ttft:ratio_5m > 14.4 * 0.01
+      and on() (sli:requests:1h > 100)
+    labels: {severity: page}
+    annotations: {runbook: docs/RUNBOOK.md#p99-tang}
+  - alert: LimiterDegraded
+    expr: >-
+      increase(gateway_state{what="redis_degraded"}[5m]) > 0
+    labels: {severity: ticket}
+    annotations: {runbook: docs/RUNBOOK.md#redis-chet}

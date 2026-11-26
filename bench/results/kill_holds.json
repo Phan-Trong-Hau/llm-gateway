@@ -1,0 +1,1 @@
+{"children": 10000, "sigkilled": 7821, "holds_before_sweep": {"open": 3365, "settled": 3320}, "swept": 3365, "held_after": 0, "reconcile": {"total": 0, "unbalanced_tx": 0, "held_minus_holds": 0, "bad_snapshots": 0, "entries_without_txn": 0}, "seconds": 28.3}

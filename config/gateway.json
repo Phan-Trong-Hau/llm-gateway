@@ -1,0 +1,15 @@
+{
+  "policy_version": "1",
+  "max_attempts": 3,
+  "degraded_share": 0.25,
+  "adaptive": {"initial": 64, "low": 4, "high": 512},
+  "scheduler": {"max_queue": 512, "per_tenant": 128, "max_wait": 5},
+  "models": [
+    {"name": "qwen3-4b", "kind": "ollama", "base_url": "http://127.0.0.1:11434", "local": true,
+     "model": "qwen3:4b-instruct-2507-q4_K_M", "quality": 0.65, "context": 4096, "bulkhead": 2,
+     "ttft_timeout": 60, "tokenizer": "qwen", "demo_price": [100000, 200000, 50000]},
+    {"name": "qwen25-7b", "kind": "ollama", "base_url": "http://127.0.0.1:11434", "local": true,
+     "model": "qwen2.5:7b", "quality": 0.7, "context": 4096, "bulkhead": 1,
+     "ttft_timeout": 120, "tokenizer": "qwen", "demo_price": [300000, 600000, 150000]}
+  ]
+}

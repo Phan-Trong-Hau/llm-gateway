@@ -1,0 +1,4 @@
+# ADR-011: policy DSL
+JSON thuần (không YAML, không biểu thức, không code), khoá lạ bị từ chối. Kiểm tĩnh: model tồn tại và có giá, default có giá, lớp có ít nhất một model có giá, ràng buộc `personal` có model cục bộ, `max_attempts` 1–5, các bậc rollout tăng dần và kết thúc ở 100, router chỉ có trọng số số học trên danh sách đặc trưng cố định.
+Vòng đời trong SQLite: draft → evaluated (qua cổng) → approved (người duyệt ≠ tác giả, so bằng **key id phía server**, có cả ràng buộc CHECK trong DB) → active; HMAC ký lúc duyệt, data plane chỉ nạp bản ký đúng và giữ bản tốt gần nhất nếu kho hỏng. Rollback cần lý do, kích hoạt bản trước đó (đo trong test < 1 s; yêu cầu ≤ 60 s). Lỗi chỉ trả mã cố định; lý do kiểm tĩnh nằm trong header `X-Reason` (chỉ là văn bản của chính gateway). Một người dùng hai khoá là **mô phỏng** bốn mắt.
+**Chưa làm:** rollout theo phần trăm (stages được kiểm nhưng chưa thực thi canary 1/5/25%), shadow, di trú phiên bản schema.

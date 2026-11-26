@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Gateway control</title>
+<style>body{font:14px system-ui;margin:16px;max-width:960px}pre{background:#f4f4f4;padding:8px;
+overflow:auto}.del{background:#fdd}.add{background:#dfd}button{margin:2px}</style></head>
+<body>
+<h1>Policy</h1>
+<p>Quyền được kiểm ở server. Trang này chỉ gọi API admin bằng khoá bạn nhập (giữ trong bộ nhớ tab).</p>
+<label>Khoá <input id="key" type="password" autocomplete="off"></label>
+<button id="load">Tải</button>
+<table id="list"></table>
+<label>So sánh <input id="a" size="4"> với <input id="b" size="4"></label>
+<button id="diff">Diff</button><pre id="out"></pre>
+<label>Lý do rollback <input id="reason" size="40"></label><button id="rb">Rollback</button>
+<p id="msg" role="status"></p>
+<script src="/ui/app.js"></script>
+</body></html>

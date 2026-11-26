@@ -1,0 +1,136 @@
+rule_files: [rules.yml]
+evaluation_interval: 1m
+tests:
+- name: '1 healthy: 0.05 percent errors'
+  interval: 1m
+  input_series:
+  - series: 'gateway_requests_total{status="200"}'
+    values: '0+1999x420'
+  - series: 'gateway_requests_total{status="503"}'
+    values: '0+1x420'
+  alert_rule_test:
+  - eval_time: 400m
+    alertname: ErrorBudgetFastBurn
+    exp_alerts: []
+  - eval_time: 400m
+    alertname: ErrorBudgetSlowBurn
+    exp_alerts: []
+  - eval_time: 400m
+    alertname: TTFTFastBurn
+    exp_alerts: []
+- name: '2 outage: half of requests fail for 10 minutes'
+  interval: 1m
+  input_series:
+  - series: 'gateway_requests_total{status="200"}'
+    values: '0+100x300 30050+50x10'
+  - series: 'gateway_requests_total{status="503"}'
+    values: '0x300 50+50x10'
+  alert_rule_test:
+  - eval_time: 310m
+    alertname: ErrorBudgetFastBurn
+    exp_alerts:
+    - exp_labels: {severity: page}
+      exp_annotations: {runbook: 'docs/RUNBOOK.md#loi-5xx'}
+  - eval_time: 310m
+    alertname: ErrorBudgetSlowBurn
+    exp_alerts:
+    - exp_labels: {severity: page}
+      exp_annotations: {runbook: 'docs/RUNBOOK.md#loi-5xx'}
+  - eval_time: 310m
+    alertname: TTFTFastBurn
+    exp_alerts: []
+- name: '3 slow burn: 0.8 percent errors for hours'
+  interval: 1m
+  input_series:
+  - series: 'gateway_requests_total{status="200"}'
+    values: '0+992x420'
+  - series: 'gateway_requests_total{status="502"}'
+    values: '0+8x420'
+  alert_rule_test:
+  - eval_time: 400m
+    alertname: ErrorBudgetFastBurn
+    exp_alerts: []
+  - eval_time: 400m
+    alertname: ErrorBudgetSlowBurn
+    exp_alerts:
+    - exp_labels: {severity: page}
+      exp_annotations: {runbook: 'docs/RUNBOOK.md#loi-5xx'}
+  - eval_time: 400m
+    alertname: TTFTFastBurn
+    exp_alerts: []
+- name: '4 blip: one bad minute that already ended'
+  interval: 1m
+  input_series:
+  - series: 'gateway_requests_total{status="200"}'
+    values: '0+100x300 30050+100x60'
+  - series: 'gateway_requests_total{status="503"}'
+    values: '0x300 50x60'
+  alert_rule_test:
+  - eval_time: 315m
+    alertname: ErrorBudgetFastBurn
+    exp_alerts: []
+  - eval_time: 315m
+    alertname: ErrorBudgetSlowBurn
+    exp_alerts: []
+  - eval_time: 315m
+    alertname: TTFTFastBurn
+    exp_alerts: []
+- name: '5 client errors only: 30 percent 4xx and cancels'
+  interval: 1m
+  input_series:
+  - series: 'gateway_requests_total{status="200"}'
+    values: '0+70x420'
+  - series: 'gateway_requests_total{status="400"}'
+    values: '0+20x420'
+  - series: 'gateway_requests_total{status="429"}'
+    values: '0+10x420'
+  - series: 'gateway_requests_total{status="499"}'
+    values: '0+30x420'
+  alert_rule_test:
+  - eval_time: 400m
+    alertname: ErrorBudgetFastBurn
+    exp_alerts: []
+  - eval_time: 400m
+    alertname: ErrorBudgetSlowBurn
+    exp_alerts: []
+  - eval_time: 400m
+    alertname: TTFTFastBurn
+    exp_alerts: []
+- name: '6 slow first token, no errors'
+  interval: 1m
+  input_series:
+  - series: 'gateway_requests_total{status="200"}'
+    values: '0+100x420'
+  - series: 'gateway_ttft_seconds_bucket{le="2.5"}'
+    values: '0+50x420'
+  - series: 'gateway_ttft_seconds_count'
+    values: '0+100x420'
+  alert_rule_test:
+  - eval_time: 400m
+    alertname: ErrorBudgetFastBurn
+    exp_alerts: []
+  - eval_time: 400m
+    alertname: ErrorBudgetSlowBurn
+    exp_alerts: []
+  - eval_time: 400m
+    alertname: TTFTFastBurn
+    exp_alerts:
+    - exp_labels: {severity: page}
+      exp_annotations: {runbook: 'docs/RUNBOOK.md#p99-tang'}
+- name: '7 almost no traffic: one error in three requests'
+  interval: 1m
+  input_series:
+  - series: 'gateway_requests_total{status="200"}'
+    values: '0x300 2x60'
+  - series: 'gateway_requests_total{status="500"}'
+    values: '0x300 1x60'
+  alert_rule_test:
+  - eval_time: 303m
+    alertname: ErrorBudgetFastBurn
+    exp_alerts: []
+  - eval_time: 303m
+    alertname: ErrorBudgetSlowBurn
+    exp_alerts: []
+  - eval_time: 303m
+    alertname: TTFTFastBurn
+    exp_alerts: []

@@ -1,0 +1,43 @@
+[project]
+name = "llm-gateway"
+version = "0.2.0"
+requires-python = ">=3.12"
+dependencies = [
+    "cryptography>=50.0.2",
+    "fastapi>=0.115",
+    "httpcore==1.0.9",
+    "httptools>=0.9.0",
+    "httpx>=0.27",
+    "opentelemetry-exporter-otlp-proto-http>=1.45.2",
+    "opentelemetry-sdk>=1.45.2",
+    "prometheus-client>=0.26.0",
+    "redis>=8.2.0",
+    "uvicorn>=0.32",
+    "uvloop>=0.23.0",
+]
+[dependency-groups]
+dev = [
+    "hypothesis>=6.170.17",
+    "openai>=3.59.0",
+    "py-spy>=0.4.4",
+    "pytest>=8",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.7",
+]
+eval = [
+    "fastembed>=0.9.1",
+]
+[tool.pytest.ini_options]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["redis: needs the compose Redis on 127.0.0.1:9279", "ollama: calls local Ollama"]
+[tool.ruff]
+line-length = 100
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["ASYNC", "SIM115", "RUF059", "BLE001"]
+"bench/*" = ["ASYNC", "SIM115", "BLE001", "T201"]
+"eval/*" = ["SIM115", "T201"]
+"eval/tasks.py" = ["PLC3002", "E501"]
+"labs/*" = ["SIM115", "T201"]
+"security/*" = ["SIM115", "T201"]

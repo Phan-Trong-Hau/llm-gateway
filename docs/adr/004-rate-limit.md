@@ -1,0 +1,2 @@
+# ADR-004: rate limit
+Token bucket và sliding window bằng Lua, dùng giờ Redis. Dữ liệu: 4 tiến trình × 100 lần gọi, đúng 60 lần qua. Redis hỏng: token bucket cục bộ × `degraded_share` (đặt ≤ 1/số replica). Một lỗi thật đã gặp: hết kết nối trong pool bị hiểu là Redis chết; đổi sang BlockingConnectionPool. Quota token: giữ chỗ chưa quyết toán tự hết cùng cửa sổ 60 s. Redis `noeviction`: khi cache làm đầy bộ nhớ, riêng lệnh ghi đó bị degraded.

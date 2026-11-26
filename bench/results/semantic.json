@@ -1,0 +1,198 @@
+{
+ "data": "synthetic",
+ "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+ "thresholds": {
+  "fact": 0.8,
+  "faq": 0.869,
+  "howto": 0.8
+ },
+ "accept": "wrong_rate <= 0.01 per class",
+ "data_sha256": "fe84f133515c4f5e687731f44b9d732199161c838d7ff6de5d455b64a7954fcd",
+ "guard_sha256": "f7090f1e2394f6796c88e2c798f58dfdf1f4ac2c82b6d09005812c2526312456",
+ "embed_ms_per_query": 4.27,
+ "with_guard": {
+  "fact": {
+   "threshold": 0.8,
+   "hits": 4,
+   "wrong": 0,
+   "wrong_rate": 0.0,
+   "wrong_rate_upper95": 0.4899,
+   "recall_of_same_pairs": 0.1905,
+   "same_pairs": 21,
+   "different_pairs": 189,
+   "examples_wrong": []
+  },
+  "faq": {
+   "threshold": 0.869,
+   "hits": 5,
+   "wrong": 3,
+   "wrong_rate": 0.6,
+   "wrong_rate_upper95": 0.8824,
+   "recall_of_same_pairs": 0.0769,
+   "same_pairs": 26,
+   "different_pairs": 439,
+   "examples_wrong": [
+    [
+     "Hạn mức tối đa của thẻ là bao nhiêu?",
+     "Hạn mức tối thiểu của thẻ là bao nhiêu?",
+     0.962
+    ],
+    [
+     "Mất hoá đơn có đổi trả được không",
+     "Đơn hàng có hoá đơn được đổi trả không?",
+     0.915
+    ],
+    [
+     "Mất hoá đơn có đổi trả được không",
+     "Có hoá đơn thì đổi trả được không",
+     0.928
+    ]
+   ]
+  },
+  "howto": {
+   "threshold": 0.8,
+   "hits": 5,
+   "wrong": 4,
+   "wrong_rate": 0.8,
+   "wrong_rate_upper95": 0.9638,
+   "recall_of_same_pairs": 0.0714,
+   "same_pairs": 14,
+   "different_pairs": 106,
+   "examples_wrong": [
+    [
+     "Cách gộp nhánh trong git",
+     "Cách xoá nhánh trong git",
+     0.984
+    ],
+    [
+     "Hoàn tác commit cuối nhưng giữ thay đổi",
+     "Hoàn tác commit cuối và bỏ thay đổi",
+     0.954
+    ],
+    [
+     "Undo commit gần nhất mà vẫn giữ code",
+     "Undo commit gần nhất và xoá luôn code",
+     0.934
+    ],
+    [
+     "SQL: lấy tổng số bản ghi",
+     "SQL: số bản ghi khác nhau",
+     0.825
+    ]
+   ]
+  }
+ },
+ "without_guard": {
+  "fact": {
+   "threshold": 0.8,
+   "hits": 28,
+   "wrong": 11,
+   "wrong_rate": 0.3929,
+   "wrong_rate_upper95": 0.5759,
+   "recall_of_same_pairs": 0.8095,
+   "same_pairs": 21,
+   "different_pairs": 189,
+   "examples_wrong": [
+    [
+     "Định luật I Newton là gì?",
+     "Định luật II Newton là gì?",
+     0.939
+    ],
+    [
+     "Định luật I Newton là gì?",
+     "Phát biểu định luật 2 của Newton",
+     0.837
+    ],
+    [
+     "Định luật I Newton là gì?",
+     "Nội dung định luật thứ hai của Newton",
+     0.829
+    ],
+    [
+     "Phát biểu định luật 1 của Newton",
+     "Phát biểu định luật 2 của Newton",
+     0.882
+    ],
+    [
+     "Phát biểu định luật 1 của Newton",
+     "Nội dung định luật thứ hai của Newton",
+     0.858
+    ]
+   ]
+  },
+  "faq": {
+   "threshold": 0.869,
+   "hits": 10,
+   "wrong": 7,
+   "wrong_rate": 0.7,
+   "wrong_rate_upper95": 0.8922,
+   "recall_of_same_pairs": 0.1154,
+   "same_pairs": 26,
+   "different_pairs": 439,
+   "examples_wrong": [
+    [
+     "Cách mở thẻ tín dụng",
+     "Cách đóng thẻ tín dụng",
+     0.91
+    ],
+    [
+     "Hạn mức tối đa của thẻ là bao nhiêu?",
+     "Hạn mức tối thiểu của thẻ là bao nhiêu?",
+     0.962
+    ],
+    [
+     "Thẻ có hạn mức cao nhất bao nhiêu",
+     "Thẻ có hạn mức thấp nhất bao nhiêu",
+     0.885
+    ],
+    [
+     "Liệt kê tính năng gói Cơ bản",
+     "Liệt kê tính năng gói Nâng cao",
+     0.932
+    ],
+    [
+     "Đơn hàng không có hoá đơn được đổi trả không?",
+     "Đơn hàng có hoá đơn được đổi trả không?",
+     0.913
+    ]
+   ]
+  },
+  "howto": {
+   "threshold": 0.8,
+   "hits": 19,
+   "wrong": 12,
+   "wrong_rate": 0.6316,
+   "wrong_rate_upper95": 0.8085,
+   "recall_of_same_pairs": 0.5,
+   "same_pairs": 14,
+   "different_pairs": 106,
+   "examples_wrong": [
+    [
+     "Cách gộp nhánh trong git",
+     "Cách xoá nhánh trong git",
+     0.984
+    ],
+    [
+     "Cách gộp nhánh trong git",
+     "Xoá một nhánh git thế nào",
+     0.879
+    ],
+    [
+     "Cách gộp nhánh trong git",
+     "Git: bỏ nhánh",
+     0.85
+    ],
+    [
+     "Git: hợp nhất nhánh",
+     "Cách xoá nhánh trong git",
+     0.853
+    ],
+    [
+     "Git: hợp nhất nhánh",
+     "Git: bỏ nhánh",
+     0.866
+    ]
+   ]
+  }
+ }
+}

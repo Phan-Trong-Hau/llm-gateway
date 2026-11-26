@@ -1,0 +1,19 @@
+{
+ "restart_a_seconds": 0.77,
+ "drain_seconds": 0.37,
+ "traffic": {
+  "ok": 10,
+  "failed_first_try": 0,
+  "retried_ok": 0
+ },
+ "backup_seconds": 0.004,
+ "backup_mb": 0.13,
+ "restored_reconcile": {
+  "total": 0,
+  "unbalanced_tx": 0,
+  "held_minus_holds": 0,
+  "bad_snapshots": 0,
+  "entries_without_txn": 0
+ },
+ "restore_seconds": 0.002
+}

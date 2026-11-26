@@ -1,0 +1,33 @@
+{
+ "registered_at": "2026-11-26 08:54:41",
+ "data": "author-written tasks (eval/tasks.py), labels from local qwen3-4b (cheap) and qwen2.5-7b (strong), invented prices",
+ "primary_metric": "accuracy by automatic check, per item",
+ "primary_comparison": "logistic router minus always-strong",
+ "secondary": [
+  "logistic minus always-cheap",
+  "cascade minus always-strong"
+ ],
+ "delta": 0.03,
+ "alpha_one_sided": 0.05,
+ "ci": "90% two-sided cluster bootstrap by family, 2000 resamples, seed 1",
+ "unit": "family (4 locked families: very low power, stated before opening)",
+ "min_saving": 0.3,
+ "family_guard": 0.1,
+ "weights": {
+  "bias": -0.7374,
+  "len_chars": 0.0403,
+  "n_digits": 0.0745,
+  "n_numbers": 0.0589,
+  "has_quote": 0.2098,
+  "has_math_op": 0.1708,
+  "has_list": 0.029,
+  "has_json": -0.3721,
+  "asks_count": -0.17,
+  "asks_yesno": 0.0,
+  "non_ascii_ratio": -0.0124
+ },
+ "threshold": 0.35,
+ "max_openings": 1,
+ "known_before_opening": "on valid, strong (0.425) was worse than cheap (0.625)",
+ "sha256": "d334fb483a72d912ec11c1135e54b22a4a13133315128a97927950b68948a3bf"
+}

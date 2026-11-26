@@ -1,0 +1,11 @@
+{
+ "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+ "thresholds": {
+  "fact": 0.8,
+  "faq": 0.869,
+  "howto": 0.8
+ },
+ "accept": "wrong_rate <= 0.01 per class",
+ "data_sha256": "fe84f133515c4f5e687731f44b9d732199161c838d7ff6de5d455b64a7954fcd",
+ "guard_sha256": "f7090f1e2394f6796c88e2c798f58dfdf1f4ac2c82b6d09005812c2526312456"
+}

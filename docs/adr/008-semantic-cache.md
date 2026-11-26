@@ -1,0 +1,2 @@
+# ADR-008: semantic cache TẮT
+Embedding MiniLM đa ngữ, ngưỡng đóng băng trên họ câu hiệu chỉnh, có chặn số/phủ định/thực thể. Trên họ khoá (tổng hợp): faq sai 3/5, howto 4/5, fact 0/4 (cận trên 95%: 49%). Không đạt ≤ 1% nên giữ tắt và **không nối vào đường request**. Exact cache: mã hoá AES-GCM, khoá HMAC gồm tenant/app/chủ thể/mọi tham số/phiên bản, epoch để lệnh xoá thắng câu trả lời đang chạy; chỉ khi temperature=0, không tool, không PII.

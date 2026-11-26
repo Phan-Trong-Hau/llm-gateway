@@ -1,0 +1,7 @@
+{
+ "qwen": {
+  "margin": 1.039,
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "template_overhead": 8
+ }
+}

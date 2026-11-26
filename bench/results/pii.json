@@ -1,0 +1,397 @@
+{
+ "data": "synthetic",
+ "test_sha256": "065a57991345164f7379161086b2ea77c07271d35430253a21ec80d8221363d8",
+ "weights_sha256": "43aba6f8db8c684f4690ec72684bb18aa0fb927929eb9ab63a8dcbd27c665355",
+ "rules_sha256": "cc636cd33ff0b807a6d28c12c925192f53a7463b869a5fbcc79acf46ce441ce5",
+ "target_recall_each_type": 0.95,
+ "seed": 20260101,
+ "ms_per_sentence": 0.22014353643109125,
+ "rules": {
+  "EMAIL": {
+   "recall": {
+    "value": 1.0,
+    "n": 50,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "precision": {
+    "value": 1.0,
+    "n": 50,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "PHONE": {
+   "recall": {
+    "value": 1.0,
+    "n": 150,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "precision": {
+    "value": 1.0,
+    "n": 150,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "CCCD": {
+   "recall": {
+    "value": 1.0,
+    "n": 50,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "precision": {
+    "value": 1.0,
+    "n": 50,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "CARD": {
+   "recall": {
+    "value": 1.0,
+    "n": 50,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "precision": {
+    "value": 1.0,
+    "n": 50,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "TAX": {
+   "recall": {
+    "value": 1.0,
+    "n": 50,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "precision": {
+    "value": 1.0,
+    "n": 50,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "BANK": {
+   "recall": {
+    "value": 1.0,
+    "n": 50,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "precision": {
+    "value": 1.0,
+    "n": 50,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "PASSPORT": {
+   "recall": {
+    "value": 1.0,
+    "n": 50,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "precision": {
+    "value": 1.0,
+    "n": 50,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "PLATE": {
+   "recall": {
+    "value": 1.0,
+    "n": 50,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "precision": {
+    "value": 1.0,
+    "n": 50,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "NAME": {
+   "recall": {
+    "value": 0.0,
+    "n": 550,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "precision": null
+  },
+  "ADDRESS": {
+   "recall": {
+    "value": 0.0,
+    "n": 150,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "precision": null
+  },
+  "ALL": {
+   "recall": {
+    "value": 0.4167,
+    "n": 1200,
+    "ci95": [
+     0.25,
+     0.6
+    ]
+   },
+   "precision": {
+    "value": 1.0,
+    "n": 500,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "char_leak_rate": 0.65937
+ },
+ "rules_plus_model": {
+  "EMAIL": {
+   "recall": {
+    "value": 1.0,
+    "n": 50,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "precision": {
+    "value": 1.0,
+    "n": 50,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "PHONE": {
+   "recall": {
+    "value": 1.0,
+    "n": 150,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "precision": {
+    "value": 1.0,
+    "n": 150,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "CCCD": {
+   "recall": {
+    "value": 1.0,
+    "n": 50,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "precision": {
+    "value": 1.0,
+    "n": 50,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "CARD": {
+   "recall": {
+    "value": 1.0,
+    "n": 50,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "precision": {
+    "value": 1.0,
+    "n": 50,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "TAX": {
+   "recall": {
+    "value": 1.0,
+    "n": 50,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "precision": {
+    "value": 1.0,
+    "n": 50,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "BANK": {
+   "recall": {
+    "value": 1.0,
+    "n": 50,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "precision": {
+    "value": 1.0,
+    "n": 50,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "PASSPORT": {
+   "recall": {
+    "value": 1.0,
+    "n": 50,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "precision": {
+    "value": 1.0,
+    "n": 50,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "PLATE": {
+   "recall": {
+    "value": 1.0,
+    "n": 50,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "precision": {
+    "value": 1.0,
+    "n": 50,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "NAME": {
+   "recall": {
+    "value": 0.76,
+    "n": 550,
+    "ci95": [
+     0.5988,
+     0.9133
+    ]
+   },
+   "precision": {
+    "value": 0.7615,
+    "n": 629,
+    "ci95": [
+     0.4835,
+     1.0
+    ]
+   }
+  },
+  "ADDRESS": {
+   "recall": {
+    "value": 0.9333,
+    "n": 150,
+    "ci95": [
+     0.8,
+     1.0
+    ]
+   },
+   "precision": {
+    "value": 0.5248,
+    "n": 282,
+    "ci95": [
+     0.0631,
+     0.9033
+    ]
+   }
+  },
+  "ALL": {
+   "recall": {
+    "value": 0.8817,
+    "n": 1200,
+    "ci95": [
+     0.7733,
+     0.9667
+    ]
+   },
+   "precision": {
+    "value": 0.7987,
+    "n": 1411,
+    "ci95": [
+     0.6139,
+     0.9315
+    ]
+   }
+  },
+  "char_leak_rate": 0.06539
+ }
+}

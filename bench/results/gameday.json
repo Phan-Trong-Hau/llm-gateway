@@ -1,0 +1,177 @@
+{
+ "incidents": [
+  {
+   "incident": "1 provider returns 503",
+   "mttd_s": 0.21,
+   "signal": [
+    "bad_attempts"
+   ],
+   "mttr_s": 5.69,
+   "codes": {
+    "200": 177
+   },
+   "success": 1.0,
+   "p95_s": 0.054,
+   "mixed_model_answers": 0
+  },
+  {
+   "incident": "2 provider hangs before headers",
+   "mttd_s": 1.03,
+   "signal": [
+    "bad_attempts"
+   ],
+   "mttr_s": 6.73,
+   "codes": {
+    "200": 179
+   },
+   "success": 1.0,
+   "p95_s": 1.054,
+   "mixed_model_answers": 0
+  },
+  {
+   "incident": "3 stream cut after 3 tokens",
+   "mttd_s": 0.21,
+   "signal": [
+    "bad_attempts",
+    "5xx"
+   ],
+   "mttr_s": 5.69,
+   "codes": {
+    "cut": 9,
+    "200": 168
+   },
+   "success": 0.9492,
+   "p95_s": 0.056,
+   "mixed_model_answers": 0
+  },
+  {
+   "incident": "4 429 with Retry-After",
+   "mttd_s": 0.2,
+   "signal": [
+    "bad_attempts"
+   ],
+   "mttr_s": 5.75,
+   "codes": {
+    "200": 177
+   },
+   "success": 1.0,
+   "p95_s": 0.056,
+   "mixed_model_answers": 0
+  },
+  {
+   "incident": "5 200 with empty body",
+   "mttd_s": 0.21,
+   "signal": [
+    "bad_attempts"
+   ],
+   "mttr_s": 5.68,
+   "codes": {
+    "200": 178
+   },
+   "success": 1.0,
+   "p95_s": 0.056,
+   "mixed_model_answers": 0
+  },
+  {
+   "incident": "6 usage is absurd",
+   "mttd_s": 0.22,
+   "signal": [
+    "reconciliation_queue"
+   ],
+   "mttr_s": 1.37,
+   "codes": {
+    "200": 178
+   },
+   "success": 1.0,
+   "p95_s": 0.051,
+   "mixed_model_answers": 0
+  },
+  {
+   "incident": "7 Redis killed under load",
+   "mttd_s": 0.26,
+   "signal": [
+    "degraded"
+   ],
+   "mttr_s": 1.96,
+   "codes": {
+    "200": 179
+   },
+   "success": 1.0,
+   "p95_s": 0.053,
+   "mixed_model_answers": 0
+  },
+  {
+   "incident": "8 gateway SIGKILL",
+   "mttd_s": 0.01,
+   "signal": [
+    "down"
+   ],
+   "mttr_s": 2.08,
+   "codes": {
+    "ConnectError": 88
+   },
+   "success": 0.0,
+   "p95_s": null,
+   "mixed_model_answers": 0
+  },
+  {
+   "incident": "9 all providers down",
+   "mttd_s": 0.21,
+   "signal": [
+    "bad_attempts",
+    "5xx"
+   ],
+   "mttr_s": 5.55,
+   "codes": {
+    "503": 177
+   },
+   "success": 0.0,
+   "p95_s": null,
+   "mixed_model_answers": 0
+  },
+  {
+   "incident": "10 noisy tenant, 10x",
+   "mttd_s": 0.42,
+   "signal": [
+    "5xx",
+    "shed"
+   ],
+   "mttr_s": 1.44,
+   "codes": {
+    "200": 172,
+    "503": 6
+   },
+   "success": 0.9663,
+   "p95_s": 0.637,
+   "mixed_model_answers": 0
+  }
+ ],
+ "reconcile_before_sweep": {
+  "total": 0,
+  "unbalanced_tx": 0,
+  "held_minus_holds": 0,
+  "bad_snapshots": 0,
+  "entries_without_txn": 0,
+  "open_holds": 1,
+  "outbox_pending": 0,
+  "recon": {
+   "missing_usage": 178,
+   "unknown_usage": 29
+  }
+ },
+ "swept": 1,
+ "reconcile": {
+  "total": 0,
+  "unbalanced_tx": 0,
+  "held_minus_holds": 0,
+  "bad_snapshots": 0,
+  "entries_without_txn": 0,
+  "open_holds": 0,
+  "outbox_pending": 1,
+  "recon": {
+   "missing_usage": 178,
+   "orphaned_hold": 1,
+   "unknown_usage": 29
+  }
+ }
+}

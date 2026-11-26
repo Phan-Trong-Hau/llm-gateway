@@ -1,0 +1,36 @@
+{
+ "model": "qwen3:4b-instruct-2507-q4_K_M",
+ "layers": 36,
+ "kv_heads": 8,
+ "head_dim": 128,
+ "ctx": 4096,
+ "predicted_kv_mib": 576.0,
+ "ollama_size_mib": 3104.0,
+ "ollama_vram_mib": 2573.3,
+ "runs": [
+  {
+   "prompt_tokens": 42,
+   "ttft_ms": 338.3,
+   "prefill_tok_s": 124.2,
+   "output_tokens": 64,
+   "tpot_ms": 26.0,
+   "load_ms": 0.6
+  },
+  {
+   "prompt_tokens": 612,
+   "ttft_ms": 4034.0,
+   "prefill_tok_s": 151.7,
+   "output_tokens": 64,
+   "tpot_ms": 28.0,
+   "load_ms": 0.5
+  },
+  {
+   "prompt_tokens": 2412,
+   "ttft_ms": 14271.1,
+   "prefill_tok_s": 169.0,
+   "output_tokens": 64,
+   "tpot_ms": 34.59,
+   "load_ms": 0.8
+  }
+ ]
+}
