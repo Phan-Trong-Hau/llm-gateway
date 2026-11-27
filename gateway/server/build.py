@@ -26,8 +26,9 @@ from gateway.limits import Limits, RedisGate
 from gateway.overload import AdaptiveLimit
 from gateway.pii import Detector
 from gateway.pricing import PriceBook
-from gateway.providers import Anthropic, Ollama, OpenAICompatible
+from gateway.providers import Anthropic, MiniEngine, Ollama, OpenAICompatible
 from gateway.providers.base import check_url, make_client
+from gateway.providers.mini_engine import CAPS as MINI_CAPS
 from gateway.reliability import Breaker, Bulkhead, RetryBudget
 from gateway.scheduler import Scheduler
 from gateway.telemetry import TailSampler, Telemetry
@@ -68,6 +69,8 @@ def build_model(c: dict) -> Model:
         p = OpenAICompatible(url, c["model"], secret, client)
     elif kind == "ollama":
         p, caps = Ollama(url, c["model"], client), ALL_CAPS - {"tool_choice"}
+    elif kind == "mini_engine":
+        p, caps = MiniEngine(url, c["model"], client), MINI_CAPS
     elif kind == "anthropic":
         p = Anthropic(url, c["model"], secret, client)
         caps = ALL_CAPS - {"seed", "json_object", "json_schema"}

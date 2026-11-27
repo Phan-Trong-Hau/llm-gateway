@@ -25,3 +25,6 @@ Gateway không ghi prompt. Kiểm sự kiện và span theo danh sách thuộc t
 
 ## xoay-master-key
 Cache và kết quả idempotency cũ thành không đọc được (cache miss; idempotency cũ trả 500 tới khi hết 24 giờ). Chưa có xoay hai khoá song song.
+
+## engine-aip03-qua-tai
+mini-inference-engine trả 429 + Retry-After khi hàng đợi đầy: gateway fallback trước byte đầu (`gateway_attempts_total{outcome="rate_limited"}` tăng, request vẫn ok). Nếu tỉ lệ fallback kéo dài: tăng `--max-queue`/`--max-batch` của engine hoặc giảm `bulkhead` của model `mini_engine`. Engine chết: stream đang chạy kết thúc `stream_interrupted` (client phải gửi lại); request mới fallback; khởi động lại engine (~3 s) — RUNBOOK phía engine: mini-inference-engine/docs/RUNBOOK.md.

@@ -1,0 +1,54 @@
+{
+ "A_normal": {
+  "n": 10,
+  "outcomes": {
+   "ok": 10
+  },
+  "answered_by": {
+   "mie": 10
+  },
+  "first_attempt": {
+   "ok": 10
+  }
+ },
+ "B_overload": {
+  "n": 40,
+  "outcomes": {
+   "ok": 40
+  },
+  "answered_by": {
+   "mie": 3,
+   "fake": 37
+  },
+  "first_attempt": {
+   "ok": 3,
+   "rate_limited": 37
+  }
+ },
+ "C_killed_inflight": {
+  "n": 2,
+  "outcomes": {
+   "stream_interrupted": 2
+  },
+  "answered_by": {
+   "mie": 2
+  },
+  "first_attempt": {
+   "transport": 2
+  }
+ },
+ "C_after_kill": {
+  "n": 15,
+  "outcomes": {
+   "ok": 15
+  },
+  "answered_by": {
+   "fake": 15
+  },
+  "first_attempt": {
+   "transport": 15
+  },
+  "breaker_state": "closed"
+ },
+ "kill_at": 1795794590.9112968
+}

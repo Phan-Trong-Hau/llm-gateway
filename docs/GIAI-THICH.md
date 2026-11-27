@@ -628,7 +628,7 @@ Máy đo: laptop 15 GB RAM, thường đang swap và chạy cùng tiến trình 
 |---|---|
 | `gateway/app.py` | HTTP API, luồng request, streaming response |
 | `gateway/engine.py` | Lọc cứng, giữ chỗ, gọi model, retry, fallback, quyết toán |
-| `gateway/providers/` | Adapter Ollama, OpenAI-compatible, Anthropic; chặn SSRF |
+| `gateway/providers/` | Adapter Ollama, OpenAI-compatible, Anthropic, mini-inference-engine (AIP-03); chặn SSRF |
 | `gateway/stream/` | Bộ parse SSE, hàng đợi có trần |
 | `gateway/reliability/`, `overload/`, `scheduler/` | Breaker, retry budget, bulkhead; AIMD; DRR |
 | `gateway/ledger/`, `events/`, `pricing/`, `tokens.py`, `finops.py` | Tiền |

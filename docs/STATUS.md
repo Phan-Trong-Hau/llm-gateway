@@ -71,6 +71,14 @@ Dữ liệu đánh giá router: **do tác giả viết** (docs/data-card.md), nh
 **Nhật ký mở tập khoá:** bench/pii/open_log.jsonl (1 lần test, 1 lần ollama), bench/semantic/open_log.jsonl (1 lần).
 **So sánh LLM (tuần 21):** 84 câu khoá, qwen3:4b: NAME recall 0,909, precision 0,660, ADDRESS 1,0 (n=9); p50 0,70 s mỗi câu. Perceptron cùng câu: 0,849 / 0,795, ADDRESS 0,778; khoảng 0,2 ms. n nhỏ, không kết luận hơn kém.
 
+## Tích hợp AIP-03 (mini-inference-engine, 2026-11-27)
+| Việc | Trạng thái | Bằng chứng | Ghi chú |
+|---|---|---|---|
+| Adapter `mini_engine` | Xong | `gateway/providers/mini_engine.py`, `uv run pytest tests/test_mini_engine.py` (13 passed + 1 live, chạy với `MINI_ENGINE_URL`) | Từ chối trước tham số engine không hỗ trợ |
+| Fallback khi engine 429/503/chết trước byte đầu | Xong | `uv run python -m bench.gameday_mini_engine` → bench/results/gameday_mini_engine.json: quá tải 40 request vào hàng đợi 2 → 3 engine + 37 fallback (rate_limited), 40/40 ok | Engine thật trên GTX 1650, fallback = fakeprovider qua socket |
+| Engine bị SIGKILL giữa stream | Xong | cùng file: 2/2 stream đã có nội dung → `stream_interrupted` (không lặng lẽ đổi model); 15 request sau → fallback (transport) | Breaker không mở sau 17 lỗi: cần ≥ 20 sự kiện trong cửa sổ 30 s (`min_calls`) — đúng thiết kế; ở lượt chạy trước có thêm 4 rate_limited thì mở |
+| `test_idempotency.py::test_scope_is_per_tenant_and_content_is_encrypted` | **Chập chờn (có sẵn)** | lỗi 2 lần liên tiếp (cả khi stash thay đổi tích hợp: blob None ở `crypto.py:29`), sau đó qua (342 passed, 31 skipped) | Không liên quan adapter; chưa tìm nguyên nhân (nghi phụ thuộc thời gian/thứ tự) |
+
 ## Giới hạn đã biết
 - Breaker, retry/fallback budget, DRR, giới hạn thích nghi, single-flight là của từng tiến trình.
 - httpcore ghim 1.0.9, vá rò pool qua thuộc tính riêng.
