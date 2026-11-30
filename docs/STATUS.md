@@ -16,7 +16,7 @@
 | 10 | Xong | `pytest tests/test_reliability.py`, `python -m bench.gameday` (mixed_model_answers = 0) | |
 | 11 | Xong | `pytest tests/test_idempotency.py tests/test_crash.py` | |
 | 12 | Xong | `pytest tests/test_crash.py` | Chưa thử mất điện thật (chỉ SIGKILL); compact chưa có lịch chạy tự động |
-| 13 | Một phần | docs/BASELINE.md, baseline_w*.json | 200 RPS/20 ms chỉ ở mức biên, đo trên máy nhiễu; phỏng vấn thử và demo NOT DONE; chưa tag v0.1 |
+| 13 | Một phần | docs/BASELINE.md, baseline_w*.json | 200 RPS/20 ms chỉ ở mức biên, đo trên máy nhiễu; demo NOT DONE; chưa tag v0.1 |
 | 14 | Xong | `pytest tests/test_limits.py` (Redis thật, 4 tiến trình) | Sliding window có code và test, chưa nối vào request |
 | 15 | Xong | `python -m bench.kill_holds` → 10.000 tiến trình con, 7.821 bị SIGKILL, 3.365 giữ chỗ quét sạch, lệch 0 | Quota token trong Redis khi bị kill: dựa vào hết hạn cửa sổ |
 | 16 | Xong | `pytest tests/test_ledger.py` | SQLite thay Postgres (ADR-005) |
@@ -29,7 +29,7 @@
 | 23 | Xong | `pytest tests/test_cache.py` (Redis thật) | Single-flight theo tiến trình |
 | 24 | Xong theo nhánh “hoặc tắt”, kết quả ÂM | `python -m bench.semantic.run locked` → semantic.json | Trả sai faq 60%, howto 80% (5 hit mỗi lớp), fact 0/4. TẮT, không nối vào request; tập nhỏ, tổng hợp |
 | 25 | Một phần | docs/PERF.md, k6.json, soak_40m.json, soak_15m.json, flame.svg | Soak 24 giờ NOT DONE (dài nhất: 40 phút); RSS+swap +9,8 MB/giờ trong 15 phút, chưa kết luận |
-| 26 | Một phần | docs/incidents/gameday.md | Người khác chọn lỗi NOT DONE (docs/templates/ngay-su-co.md); chưa tag v0.2 |
+| 26 | Một phần | docs/incidents/gameday.md | Người khác chọn lỗi NOT DONE; chưa tag v0.2 |
 
 ## Quý 3–4
 
@@ -62,9 +62,9 @@ Dữ liệu đánh giá router: **do tác giả viết** (docs/data-card.md), nh
 | 49 | Một phần | gateway/finops.py, tests/test_finops.py (khớp sổ cái, độ lệch có tên) | Không có hoá đơn thật để đối soát |
 | 50 | Một phần | `python -m infra.dr_drill` → infra/dr_drill.json | Cloud/IaC/multi-host NOT RUN; diễn tập chỉ 10 request và DB 0,13 MB |
 | 51 | Một phần | docs/QUICKSTART.md, docs/case-study.md | Người lạ tích hợp ≤ 30 phút NOT DONE |
-| 52 | Một phần | Tập khoá mở đúng 1 lần | Đánh giá độc lập, phỏng vấn thử 60 phút, tag v1.0 NOT DONE |
+| 52 | Một phần | Tập khoá mở đúng 1 lần | Đánh giá độc lập, tag v1.0 NOT DONE |
 
-**Cổng Q3/Q4:** người phản biện/người ngoài tích hợp: NOT DONE (docs/templates/danh-gia-doc-lap.md, nguoi-la-thu.md).
+**Cổng Q3/Q4:** người phản biện/người ngoài tích hợp: NOT DONE.
 
 **Cổng Q1/Q2:** phần tự động đã chạy (`test_sigterm_and_sigkill_mid_stream`, `test_redis_dies_under_load`, gameday 7). Phần giải thích miệng trước người khác: NOT DONE.
 

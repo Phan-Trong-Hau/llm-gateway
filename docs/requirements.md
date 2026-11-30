@@ -1,6 +1,6 @@
 # Tuần 1: yêu cầu
 
-Hồ sơ 5 ứng dụng dưới đây là **giả định của tác giả**, chưa phỏng vấn người dùng thật (mẫu phỏng vấn: [templates/phong-van-nguoi-dung.md](templates/phong-van-nguoi-dung.md)).
+Hồ sơ 5 ứng dụng dưới đây là **giả định của tác giả**, chưa phỏng vấn người dùng thật.
 
 | Ứng dụng | Tải giả định | Cần | Dữ liệu | Trễ | Tiền |
 |---|---|---|---|---|---|

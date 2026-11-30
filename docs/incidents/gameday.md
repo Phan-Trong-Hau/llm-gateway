@@ -1,6 +1,6 @@
 # Diễn tập sự cố tự động (không phải ngày sự cố của tuần 26)
 
-**Lỗi do chính tác giả chọn và biết trước**, nên không đạt yêu cầu “người khác chọn 10 lỗi”. Mẫu cho lần thật: [../templates/ngay-su-co.md](../templates/ngay-su-co.md). Chạy: `python -m bench.gameday` (30 RPS, 6 giây mỗi sự cố, 1 tiến trình, provider giả). Số liệu: `bench/results/gameday.json`.
+**Lỗi do chính tác giả chọn và biết trước**, nên không đạt yêu cầu “người khác chọn 10 lỗi”. Chạy: `python -m bench.gameday` (30 RPS, 6 giây mỗi sự cố, 1 tiến trình, provider giả). Số liệu: `bench/results/gameday.json`.
 
 MTTD là lúc tín hiệu đổi trong `/metrics` (dò mỗi 0,2 s), không phải lúc cảnh báo burn-rate kêu. MTTR là từ lúc gỡ lỗi tới khi 20 request liền đúng (với sự cố một provider: lại do chính provider đó phục vụ, gồm thời gian nguội của breaker).
 
